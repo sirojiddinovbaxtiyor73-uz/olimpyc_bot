@@ -1,0 +1,50 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Student {
+  id         Int      @id @default(autoincrement())
+  telegramId BigInt   @unique
+  fullName   String
+  phone      String
+  region     String
+  district   String
+  school     String
+  grade      Int
+  createdAt  DateTime @default(now())
+  results    Result[]
+}
+
+model Admin {
+  id         Int    @id @default(autoincrement())
+  telegramId BigInt @unique
+}
+
+model Test {
+  id      Int      @id @default(autoincrement())
+  code    String   @unique
+  answers String
+  startAt DateTime
+  endAt   DateTime
+  results Result[]
+}
+
+model Result {
+  id        Int      @id @default(autoincrement())
+  studentId Int
+  testId    Int
+  answers   String
+  correct   Int
+  total     Int
+  createdAt DateTime @default(now())
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  test      Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, testId])
+}
