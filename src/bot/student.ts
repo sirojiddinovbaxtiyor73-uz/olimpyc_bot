@@ -56,7 +56,6 @@ export function registerStudent(bot: Telegraf<Ctx>, prisma: PrismaService) {
     const student = await findStudent(ctx);
     if (!student) return startStudent(ctx, prisma);
 
-    // sertifikat faqat tugagan testlar uchun
     const results = await prisma.result.findMany({
       where: { studentId: student.id, test: { endAt: { lt: new Date() } } },
       include: { test: true },

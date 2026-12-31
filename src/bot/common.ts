@@ -35,12 +35,10 @@ export const adminMenu = Markup.keyboard([
 
 export const cancelMenu = Markup.keyboard([[BTN.cancel]]).resize();
 
-// "2026-12-16" + "12:00" -> Toshkent vaqti (UTC+5)
 export function toDate(date: string, time: string): Date | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) return null;
   const result = new Date(`${date}T${time}:00+05:00`);
   if (isNaN(result.getTime())) return null;
-  // 2026-02-30 kabi mavjud bo'lmagan sanalarni rad etish
   const local = new Date(result.getTime() + 5 * 3600_000).toISOString();
   return local.startsWith(`${date}T${time}`) ? result : null;
 }
